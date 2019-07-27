@@ -1,0 +1,89 @@
+This wiki explains how to use the addon in probably the best way possible to get maximum of it's usage.
+==Textbuilder==
+The primary tool of this addon is Textbuilder class, which allows us to build formatted text in specified bounds, font, scale, color and so on.
+===Constructor===
+'''TextBuilder'''(SpriteFont '''font''', string '''text''', Vector2 '''pos''', Vector2 '''size''', Color '''color''' = default, bool '''applyformat''' = true, Textarea '''label''' = null)
+:'''font''' —  set textbuilder's font
+:'''text''' —  text to display
+:'''pos''' —  initial position of the text
+:'''size''' —  bounds to contain the text inside (basically used to newline)
+:'''color''' —  default text color
+:'''applyformat''' —  whether or not to ignore text formatting rules (command definitions will be left as is)
+:'''label''' —  attach a textarea to this textbuilder
+===TextBuilder's primaries===
+<table>
+<tr><td>SpriteFont '''Font'''</td><td>Set this Textbuilder's font</td></tr>
+<tr><td>string '''Text'''</td><td>Set this Textbuilder's text</td></tr>
+<tr><td>Vector2 '''ScrollPosition'''</td><td>Get/set scrolling position of the Textbuilder</td></tr>
+<tr><td>Vector2 '''Position'''</td><td>Get/set total offset of the Textbuilder</td></tr>
+<tr><td>float '''FontSize'''</td><td>Get/set text scale of the Textbuilder's text</td></tr>
+</table>
+----
+===Basics===
+Text formatter uses following styling syntax:
+<pre>
+{%command1%(%c1params%):%c1_directives%;%command2%(%c2params%):%c2_directives%; . . .;%commandN%(%cNparams%):%cN_directives%;}
+</pre>
+So the command definition should not: contain any spaces inside.
+
+And the command definition should: contain parentheses "()" (except for propstopper) after command's name (even if it doesn't have any parameters on input) and semicolon at the end.
+
+Example command:
+<pre>{normal();}mytext</pre>
+
+There are several predefined style rules to use for text formatting:
+{| class="wikitable"
+!Name
+!Description
+!Params
+!Example
+|-
+|'''{blue}'''
+|Set blue color of the text (sample rule)
+|()
+|{blue();}bluetext
+|-
+|'''{#}'''
+|Set RGB values of the text color 
+|(red,green,blue)
+|{#(0,255,255);}cyan
+|-
+|'''{@p}'''
+|Stops rule propagation
+| —
+|{#(0,255,255):p;}cyan text{@p;} not touched
+|}
+
+Directives are special subcommands used as a pointer to execute some internal operation. Currently, there are two of them: h and p.
+
+'''h''' (hover) used to mark the rule to apply when mouse cursor hover over the word.
+
+'''p''' (propagate) used to spread the rule to further words until propstopper appears.
+
+----
+===Continued formatting===
+It's possible to expand formatting rules for further words inside the text via "p" directive:
+<pre>{#(0,255,255):p;}mytext is now cyan{@p;} but not this
+</pre>
+[[https://i.imgur.com/LtXPtd0.png]]
+
+So you don't need to put the rule for each word by just defining it once for selected region of the text.
+
+The "{@p;}" command is used to stop rule propagation, so the further text won't be touched by current propagation rule.
+----
+===Text hover===
+If you want apply a rule when cursor hover over the word, you can use "h" directive:
+<pre>{#(0,255,255):h;}hoverable 
+</pre>
+[[https://i.imgur.com/CYxh8W5.gif]]
+----
+===Composition===
+You can apply your rules by writing them in one sequence and even combine their directives:
+<pre>Press Gal{#(85,185,255):p;#(25,125,255):h,p;}axy Map but{@p;}ton </pre>
+
+There we have one command of two rules. One coloring-propagation and one coloring-hover-propagation. First one will set default blue color for each word and last will set the color-on-hover rule.
+
+[[https://i.imgur.com/U4qSiVy.gif]]
+----
+==Extensibility==
+(Under construction)
